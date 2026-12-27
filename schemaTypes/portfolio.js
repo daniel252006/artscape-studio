@@ -24,10 +24,27 @@ export default defineType({
     }),
     defineField({
       name: 'image',
-      title: 'Artwork Image',
+      title: 'Main Cover Image',
       type: 'image',
       options: { hotspot: true },
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'gallery',
+      title: 'Additional Photos (Angles / Close-ups)',
+      type: 'array',
+      of: [{ type: 'image', options: { hotspot: true } }],
+    }),
+    defineField({
+      name: 'video',
+      title: 'Short Video Clip (MP4, under 15MB)',
+      type: 'file',
+      options: { accept: 'video/*' },
+    }),
+    defineField({
+      name: 'videoUrl',
+      title: 'YouTube / Vimeo Video Link (Optional, for longer videos)',
+      type: 'url',
     }),
   ],
 })

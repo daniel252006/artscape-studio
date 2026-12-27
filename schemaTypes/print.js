@@ -13,7 +13,7 @@ export default defineType({
     }),
     defineField({
       name: 'price',
-      title: 'Price (e.g. ₹1,800)',
+      title: 'Price (numbers only, e.g. 1800)',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
@@ -24,10 +24,22 @@ export default defineType({
     }),
     defineField({
       name: 'image',
-      title: 'Artwork Image',
+      title: 'Main Cover Image',
       type: 'image',
       options: { hotspot: true },
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'gallery',
+      title: 'Additional Product Photos (Room View / Texture)',
+      type: 'array',
+      of: [{ type: 'image', options: { hotspot: true } }],
+    }),
+    defineField({
+      name: 'video',
+      title: 'Short Product Video (MP4, under 15MB)',
+      type: 'file',
+      options: { accept: 'video/*' },
     }),
     defineField({
       name: 'razorpayUrl',
